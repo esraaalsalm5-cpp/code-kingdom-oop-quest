@@ -10,7 +10,9 @@ A browser game for learning **object-oriented programming in Python**, made for 
 
 The game is a static website, but it must be opened through a small local web server. Opening `index.html` by double-clicking won't work, because browsers block modules and Web Workers on `file://` pages.
 
-From this folder, run **one** of these:
+**On Windows, the easy way:** double-click **`start-game.bat`**. It starts the server and opens the game in your browser. Keep its window open while you play.
+
+Or, from this folder, run **one** of these:
 
 ```bash
 py -m http.server 8000        # Windows, with Python installed

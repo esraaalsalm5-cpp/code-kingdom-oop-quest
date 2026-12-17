@@ -16,6 +16,17 @@
 <body>
   <div id="app"></div>
   <noscript>Code Kingdom needs JavaScript to run.</noscript>
+  <script>
+    // Opened by double-clicking index.html? Browsers block the game there, so explain what to do.
+    if (location.protocol === "file:") {
+      document.getElementById("app").innerHTML =
+        '<div style="max-width:640px;margin:12vh auto;padding:28px;font:17px/1.6 system-ui,sans-serif;color:#f4ecd8;background:#262246;border:3px solid #4a4380;border-radius:6px">' +
+        '<h1 style="color:#ffd23f;font-size:24px;margin-top:0">🏰 Almost there!</h1>' +
+        '<p>Browsers won\'t run Code Kingdom when <code>index.html</code> is opened directly. It needs a tiny local server.</p>' +
+        '<p><b>On Windows:</b> close this tab and double-click <b>start-game.bat</b> in the same folder. The game opens in your browser.</p>' +
+        '<p><b>Or by hand:</b> open a terminal in this folder, run <code>py -m http.server 8000</code> (or <code>python3 -m http.server 8000</code>), then go to <a style="color:#ffd23f" href="http://localhost:8000">http://localhost:8000</a>.</p></div>';
+    }
+  </script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

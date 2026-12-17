@@ -98,9 +98,14 @@ if (S.getState()) S.touchStreak();
 warmUp().catch(() => {});
 preloadEditor();
 
-const [hName, hId] = location.hash.slice(1).split("/");
-if (S.getState() && SCREENS[hName] && hName !== "title") go(hName, { id: hId });
-else go("title");
+function fromHash() {
+  const [hName, hId] = location.hash.slice(1).split("/");
+  if (S.getState() && SCREENS[hName] && hName !== "title") go(hName, { id: hId });
+  else go("title");
+}
+fromHash();
+// go() updates the hash with replaceState, which doesn't fire this; only typed or linked hashes do.
+window.addEventListener("hashchange", fromHash);
 
 window.addEventListener("unhandledrejection", (e) => {
   console.error(e.reason);

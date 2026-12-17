@@ -49,7 +49,8 @@ function inline(s) {
     .replace(/\*([^*]+)\*/g, "<em>$1</em>");
 }
 export function md(text) {
-  const lines = text.replace(/\r/g, "").split("\n");
+  // Content is written in String.raw templates, where a backtick has to be typed as \`.
+  const lines = text.replace(/\r/g, "").replace(/\\`/g, "`").split("\n");
   const html = [];
   let i = 0;
   while (i < lines.length) {

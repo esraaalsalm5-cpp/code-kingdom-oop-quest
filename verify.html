@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Code Kingdom: content verifier</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; background: #14122a; color: #f4ecd8; margin: 24px; }
+    h1 { font-size: 22px; }
+    table { border-collapse: collapse; width: 100%; max-width: 1100px; }
+    td, th { padding: 6px 10px; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
+    .ok { color: #3bceac; font-weight: 700; }
+    .bad { color: #ee4266; font-weight: 700; }
+    .muted { color: #b3acd6; }
+    #summary { font-size: 18px; margin: 12px 0; }
+    code { color: #ffd9a0; }
+  </style>
+</head>
+<body>
+  <h1>Code Kingdom content verifier</h1>
+  <p class="muted">Runs every quest and boss stage in real Pyodide: the model solution must pass its tests, the starter code must fail them, and every example must run without errors.</p>
+  <div id="summary">Loading Python…</div>
+  <table>
+    <thead><tr><th>Node</th><th>Solution passes</th><th>Starter fails</th><th>Example runs</th><th>Notes</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script type="module" src="js/verify.js"></script>
+</body>
+</html>

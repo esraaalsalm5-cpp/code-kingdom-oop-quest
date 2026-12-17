@@ -93,9 +93,10 @@ export function wipe() {
 
 // ---- levels
 export function levelInfo(xp = state?.xp || 0) {
-  // Level 2 needs 150 XP; each level after needs about 18% more than the one before.
-  let level = 1, need = 150, floor = 0;
-  while (xp >= floor + need) { floor += need; level++; need = Math.round(need * 1.18); }
+  // Level 2 needs 250 XP; each level after needs 20% more than the one before.
+  // Finishing the whole game (about 6,500 XP) reaches level 11, the top rank.
+  let level = 1, need = 250, floor = 0;
+  while (xp >= floor + need) { floor += need; level++; need = Math.round(need * 1.2); }
   return { level, rank: RANKS[Math.min(level - 1, RANKS.length - 1)], into: xp - floor, need };
 }
 

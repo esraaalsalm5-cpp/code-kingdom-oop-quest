@@ -59,6 +59,13 @@ export async function createEditor(host, { value = "", onRun, onCheck, onChange 
   host.addEventListener("paste", stopPaste, true);
   host.addEventListener("drop", stopPaste, true);
   const keys = (e) => {
+    const pasteKey = ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v") || (e.shiftKey && e.key === "Insert");
+    if (blockPaste && pasteKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      blocked();
+      return;
+    }
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       e.preventDefault();
       e.stopPropagation();
@@ -85,6 +92,12 @@ export async function createEditor(host, { value = "", onRun, onCheck, onChange 
       ariaLabel: "Python code editor",
     });
     ed.onDidChangeModelContent(() => onChange?.(ed.getValue()));
+    // Safety net: if a paste still gets through (menu, drag, browser quirks), take it back out.
+    ed.onDidPaste((e) => {
+      if (!blockPaste) return;
+      ed.executeEdits("no-paste", [{ range: e.range, text: "" }]);
+      blocked();
+    });
     return {
       kind: "monaco",
       getValue: () => ed.getValue(),
